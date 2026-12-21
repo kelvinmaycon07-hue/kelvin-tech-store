@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvin Tech Store | Hardware, Periféricos & Manutenção — Santarém</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-badge">KT</span>
+        <span>Kelvin Tech • Santarém</span>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar modo escuro e modo claro" onclick="toggleTheme()">
+          <span class="theme-switch-track">
+            <span class="theme-switch-thumb" id="theme-icon">🌙</span>
+          </span>
+          <span class="theme-switch-label" id="theme-label">Escuro</span>
+        </button>
+        <button class="btn btn-primary" onclick="openCart()">
+          Carrinho <span id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="hero-kicker">HARDWARE • ASSISTÊNCIA • MONTAGEM</span>
+        <h1>KELVIN TECH STORE</h1>
+        <p class="hero-subtitle">Sua loja de hardware e assistência especializada em Santarém-PA.</p>
+        <p class="hero-copy">
+          PCs Gamer de Alta Performance, Peças Premium, Manutenção e Upgrades com garantia e teste de bancada.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-blue" href="#catalogo">Ver Catálogo</a>
+          <a class="btn btn-ghost" id="hero-whatsapp" href="https://wa.me/5593999999999" target="_blank" rel="noopener noreferrer">
+            Fale no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-stats" aria-label="Destaques da loja">
+      <div class="stat">
+        <strong>100%</strong>
+        <span>Testado antes do envio</span>
+      </div>
+      <div class="stat">
+        <strong>R$ 15</strong>
+        <span>Entrega local estimada</span>
+      </div>
+      <div class="stat">
+        <strong>Pix</strong>
+        <span>Confirmação rápida</span>
+      </div>
+      <div class="stat">
+        <strong>Bio IG</strong>
+        <span>Link direto WhatsApp</span>
+      </div>
+    </section>
+
+    <div class="controls" id="catalogo">
+      <div class="filters" id="filters"></div>
+      <input class="search" id="search" type="search" placeholder="Buscar GPU, SSD, teclado, headset..." oninput="renderProducts()" />
+    </div>
+
+    <section class="grid" id="products"></section>
+  </main>
+
+  <footer>
+    <span>© 2026 Kelvin Tech Store — Santarém, PA</span>
+    <button class="btn btn-ghost" onclick="copyPix()">Copiar chave Pix</button>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="backdrop" id="cart-backdrop" onclick="backdropClose(event, 'cart-backdrop')">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Seu carrinho</h2>
+        <button class="btn btn-ghost" onclick="closeCart()">Fechar</button>
+      </div>
+      <div class="cart-list" id="cart-list"></div>
+
+      <div class="field">
+        <label for="buyer-name">Seu nome</label>
+        <input id="buyer-name" placeholder="Ex.: Lucas" />
+      </div>
+      <div class="field">
+        <label for="delivery-mode">Entrega ou retirada</label>
+        <select id="delivery-mode" onchange="renderCart()">
+          <option value="pickup">Retirada combinada (R$ 0)</option>
+          <option value="delivery">Entrega em Santarém (R$ 15)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyer-neighborhood">Bairro / observação</label>
+        <input id="buyer-neighborhood" placeholder="Ex.: Aparecida, centro..." />
+      </div>
+
+      <div class="summary">
+        <div class="line"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+        <div class="line"><span>Entrega</span><span id="shipping">R$ 0,00</span></div>
+        <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="checkoutWhatsApp()">Enviar pedido no WhatsApp</button>
+      <button class="btn btn-blue" onclick="copyPix()">Copiar chave Pix</button>
+    </aside>
+  </div>
+
+  <!-- Modal Detalhes -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="backdropClose(event, 'modal-backdrop')">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
