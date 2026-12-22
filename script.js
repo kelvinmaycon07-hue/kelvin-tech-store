@@ -50,9 +50,9 @@ function escapeHtml(str) {
 function applyTheme(mode) {
   const isLight = mode === "light";
   document.body.classList.toggle("light", isLight);
-  const sw = document.getElementById("theme-switch");
-  const icon = document.getElementById("theme-icon");
-  const label = document.getElementById("theme-label");
+  const sw = document.getElementById("themeToggle");
+  const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
   if (sw) sw.setAttribute("aria-checked", String(isLight));
   if (icon) icon.textContent = isLight ? "☀️" : "🌙";
   if (label) label.textContent = isLight ? "Claro" : "Escuro";
@@ -87,6 +87,7 @@ function renderThumb(p) {
 
 function showToast(msg) {
   const t = document.getElementById("toast");
+  if (!t) return;
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
@@ -95,6 +96,7 @@ function showToast(msg) {
 
 function renderFilters() {
   const el = document.getElementById("filters");
+  if (!el) return;
   el.innerHTML = categories.map(c =>
     `<button type="button" class="chip ${c === activeCat ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
   ).join("");
@@ -110,14 +112,18 @@ function setCat(c) {
 }
 
 function renderProducts() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
+  const searchEl = document.getElementById("searchInput");
+  const gridEl = document.getElementById("catalogGrid");
+  if (!gridEl) return;
+
+  const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
   const list = products.filter(p => {
     const matchCat = activeCat === "Todos" || p.cat === activeCat;
     const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
     return matchCat && matchQ;
   });
 
-  document.getElementById("products").innerHTML = list.length
+  gridEl.innerHTML = list.length
     ? list.map(p => `
         <article class="card">
           <div class="thumb">
@@ -143,8 +149,10 @@ function renderProducts() {
 
 function openDetails(id) {
   const p = products.find(x => x.id === id);
-  if (!p) return;
-  const box = document.getElementById("modal-content");
+  const box = document.getElementById("productModal");
+  const backdrop = document.getElementById("productModalBackdrop");
+  if (!p || !box || !backdrop) return;
+
   box.innerHTML = `
     <div class="thumb" style="border-radius:12px;border:1px solid var(--border)">${renderThumb(p)}</div>
     <span class="cat">${escapeHtml(p.cat)} • ${escapeHtml(p.condition)}</span>
@@ -157,11 +165,15 @@ function openDetails(id) {
       <button type="button" class="btn btn-primary" style="flex:1" onclick="addItem(${p.id});closeModal()">Adicionar ao carrinho</button>
     </div>
   `;
-  document.getElementById("modal-backdrop").classList.add("open");
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
 }
 
 function closeModal() {
-  document.getElementById("modal-backdrop").classList.remove("open");
+  const backdrop = document.getElementById("productModalBackdrop");
+  if (!backdrop) return;
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
 }
 
 function addItem(id) {
@@ -183,117 +195,34 @@ function changeQty(id, delta) {
 
 function updateBadge() {
   const totalQty = Object.values(cart).reduce((sum, q) => sum + q, 0);
-  const badge = document.getElementById("cart-badge");
+  const badge = document.getElementById("cartCount");
   if (badge) badge.textContent = String(totalQty);
 }
 
 function openCart() {
   renderCart();
-  document.getElementById("cart-backdrop").classList.add("open");
+  const backdrop = document.getElementById("cartBackdrop");
+  if (!backdrop) return;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
 }
 
 function closeCart() {
-  document.getElementById("cart-backdrop").classList.remove("open");
+  const backdrop = document.getElementById("cartBackdrop");
+  if (!backdrop) return;
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
 }
 
 function backdropClose(event, id) {
   if (event.target.id === id) {
-    document.getElementById(id).classList.remove("open");
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
   }
 }
 
 function renderCart() {
-  const listEl = document.getElementById("cart-list");
+  const listEl = document.getElementById("cartList");
   const ids = Object.keys(cart).map(Number);
-  let subtotal = 0;
-
-  if (!ids.length) {
-    listEl.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Seu carrinho está vazio.</p>`;
-  } else {
-    listEl.innerHTML = ids.map(id => {
-      const p = products.find(x => x.id === id);
-      if (!p) return "";
-      const qty = cart[id];
-      subtotal += p.price * qty;
-      return `
-        <div class="cart-row">
-          <div>
-            <div style="font-weight:700;font-size:0.92rem;">${escapeHtml(p.name)}</div>
-            <div style="color:var(--muted);font-size:0.8rem;">${fmt(p.price)} cada</div>
-          </div>
-          <div class="qty">
-            <button type="button" onclick="changeQty(${id}, -1)">-</button>
-            <span>${qty}</span>
-            <button type="button" onclick="changeQty(${id}, 1)">+</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  const mode = document.getElementById("delivery-mode").value;
-  const shipping = ids.length && mode === "delivery" ? DELIVERY_FEE : 0;
-  const total = subtotal + shipping;
-
-  document.getElementById("subtotal").textContent = fmt(subtotal);
-  document.getElementById("shipping").textContent = fmt(shipping);
-  document.getElementById("total").textContent = fmt(total);
-}
-
-function copyPix() {
-  if (!PIX_KEY || PIX_KEY === "sua-chave-pix-aqui") {
-    showToast("Configure sua chave Pix em PIX_KEY");
-    return;
-  }
-  navigator.clipboard?.writeText(PIX_KEY).then(
-    () => showToast("Chave Pix copiada!"),
-    () => showToast(PIX_KEY)
-  );
-}
-
-function checkoutWhatsApp() {
-  const ids = Object.keys(cart).map(Number);
-  if (!ids.length) {
-    showToast("Adicione pelo menos 1 item");
-    return;
-  }
-
-  const name = document.getElementById("buyer-name").value.trim() || "Cliente";
-  const mode = document.getElementById("delivery-mode").value;
-  const neighborhood = document.getElementById("buyer-neighborhood").value.trim();
-
-  let subtotal = 0;
-  const lines = ids.map(id => {
-    const p = products.find(x => x.id === id);
-    const qty = cart[id];
-    subtotal += p.price * qty;
-    return `• ${qty}x ${p.name} (${fmt(p.price * qty)})`;
-  });
-
-  const shipping = mode === "delivery" ? DELIVERY_FEE : 0;
-  const total = subtotal + shipping;
-
-  const msg = [
-    "Olá Kelvin Tech Store! Gostaria de finalizar este pedido:",
-    ...lines,
-    `Entrega: ${mode === "delivery" ? `Moto-entrega Santarém (${fmt(shipping)})` : "Retirada combinada (R$ 0,00)"}`,
-    neighborhood ? `Bairro/Obs: ${neighborhood}` : null,
-    `Total: ${fmt(total)}`,
-    `Nome: ${name}`
-  ].filter(Boolean).join("\n");
-
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-function syncHeroWhatsApp() {
-  const link = document.getElementById("hero-whatsapp");
-  if (link) link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-}
-
-applyTheme(localStorage.getItem(THEME_KEY) || "dark");
-syncHeroWhatsApp();
-renderFilters();
-renderProducts();
-updateBadge();
-renderCart();
