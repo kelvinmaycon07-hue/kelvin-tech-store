@@ -226,3 +226,122 @@ function backdropClose(event, id) {
 function renderCart() {
   const listEl = document.getElementById("cartList");
   const ids = Object.keys(cart).map(Number);
+  let subtotal = 0;
+
+  if (listEl) {
+    if (!ids.length) {
+      listEl.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Seu carrinho está vazio.</p>`;
+    } else {
+      listEl.innerHTML = ids.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return "";
+        const qty = cart[id];
+        subtotal += p.price * qty;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;">${escapeHtml(p.name)}</div>
+              <div style="color:var(--muted);font-size:0.8rem;">${fmt(p.price)} cada</div>
+            </div>
+            <div class="qty">
+              <button type="button" onclick="changeQty(${id}, -1)">-</button>
+              <span>${qty}</span>
+              <button type="button" onclick="changeQty(${id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  const modeEl = document.getElementById("deliveryType");
+  const mode = modeEl ? modeEl.value : "local";
+  const shipping = ids.length && mode === "local" ? DELIVERY_FEE : 0;
+  const total = subtotal + shipping;
+
+  const subtotalEl = document.getElementById("subtotalText");
+  const shippingEl = document.getElementById("shippingText");
+  const totalEl = document.getElementById("totalText");
+
+  if (subtotalEl) subtotalEl.textContent = fmt(subtotal);
+  if (shippingEl) shippingEl.textContent = fmt(shipping);
+  if (totalEl) totalEl.textContent = fmt(total);
+}
+
+function copyPix() {
+  if (!PIX_KEY || PIX_KEY === "sua-chave-pix-aqui") {
+    showToast("Configure sua chave Pix em PIX_KEY");
+    return;
+  }
+  navigator.clipboard?.writeText(PIX_KEY).then(
+    () => showToast("Chave Pix copiada!"),
+    () => showToast(PIX_KEY)
+  );
+}
+
+function checkoutWhatsApp() {
+  const ids = Object.keys(cart).map(Number);
+  if (!ids.length) {
+    showToast("Adicione pelo menos 1 item");
+    return;
+  }
+
+  const nameEl = document.getElementById("customerName");
+  const modeEl = document.getElementById("deliveryType");
+  const neighborhoodEl = document.getElementById("buyer-neighborhood");
+
+  const name = (nameEl ? nameEl.value : "").trim() || "Cliente";
+  const mode = modeEl ? modeEl.value : "local";
+  const neighborhood = (neighborhoodEl ? neighborhoodEl.value : "").trim();
+
+  let subtotal = 0;
+  const lines = ids.map(id => {
+    const p = products.find(x => x.id === id);
+    if (!p) return "";
+    const qty = cart[id];
+    subtotal += p.price * qty;
+    return `• ${qty}x ${p.name} (${fmt(p.price * qty)})`;
+  }).filter(Boolean);
+
+  const shipping = mode === "local" ? DELIVERY_FEE : 0;
+  const total = subtotal + shipping;
+
+  const msg = [
+    "Olá Kelvin Tech Store! Gostaria de finalizar este pedido:",
+    ...lines,
+    `Entrega: ${mode === "local" ? `Moto-entrega Santarém (${fmt(shipping)})` : "Retirada combinada (R$ 0,00)"}`,
+    neighborhood ? `Bairro/Obs: ${neighborhood}` : null,
+    `Total: ${fmt(total)}`,
+    `Nome: ${name}`
+  ].filter(Boolean).join("\n");
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function syncHeroWhatsApp() {
+  const link = document.getElementById("hero-whatsapp");
+  if (link) link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+}
+
+function bindEvents() {
+  document.getElementById("themeToggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("openCart")?.addEventListener("click", openCart);
+  document.getElementById("closeCart")?.addEventListener("click", closeCart);
+  document.getElementById("checkoutBtn")?.addEventListener("click", checkoutWhatsApp);
+  document.getElementById("deliveryType")?.addEventListener("change", renderCart);
+  document.getElementById("searchInput")?.addEventListener("input", renderProducts);
+
+  document.getElementById("cartBackdrop")?.addEventListener("click", e => backdropClose(e, "cartBackdrop"));
+  document.getElementById("productModalBackdrop")?.addEventListener("click", e => backdropClose(e, "productModalBackdrop"));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+  syncHeroWhatsApp();
+  bindEvents();
+  renderFilters();
+  renderProducts();
+  updateBadge();
+  renderCart();
+});
