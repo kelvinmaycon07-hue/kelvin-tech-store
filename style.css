@@ -67,10 +67,11 @@ header {
   max-width: 1120px;
   margin: 0 auto;
   padding: 10px 20px;
+  min-height: 104px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -84,11 +85,11 @@ header {
 }
 
 .brand img {
-  height: 54px;
+  height: 92px;
   width: auto;
-  max-width: 210px;
+  max-width: none;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 10px;
   display: block;
 }
 
@@ -519,9 +520,11 @@ footer {
 .toast.show { transform: translateX(-50%) translateY(0); }
 
 @media (max-width: 820px) {
+  .nav {
+    min-height: 76px;
+  }
   .brand img {
-    height: 44px;
-    max-width: 165px;
+    height: 60px;
   }
   .hero {
     padding: 28px 22px;

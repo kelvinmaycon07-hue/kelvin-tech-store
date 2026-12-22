@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kelvin Tech Store | Hardware, Periféricos & Manutenção — Santarém</title>
-  <link rel="icon" type="image/png" href="img/logo.png" />
+  <title>Kelvin Tech Store | Hardware, Peças, Manutenção e PC Gamer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="nav">
-      <a class="brand" href="#inicio" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-        <img src="img/logo.png" alt="Logo Kelvin Tech Store" style="height: 52px; width: auto; max-width: 190px; object-fit: contain; border-radius: 8px; display: block;" />
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Kelvin Tech Store">
+        <img src="img/logo.png" alt="Logo Kelvin Tech Store" />
       </a>
+
       <div class="nav-actions">
-        <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Alternar modo escuro e modo claro" onclick="toggleTheme()">
+        <button id="themeToggle" class="theme-switch" type="button" aria-label="Alternar tema claro e escuro">
           <span class="theme-switch-track">
-            <span class="theme-switch-thumb" id="theme-icon">🌙</span>
+            <span class="theme-switch-thumb" id="themeIcon">🌙</span>
           </span>
-          <span class="theme-switch-label" id="theme-label">Escuro</span>
+          <span id="themeLabel">Escuro</span>
         </button>
-        <button class="btn btn-primary" onclick="openCart()">
-          Carrinho <span id="cart-badge">0</span>
+
+        <button id="openCart" class="btn btn-primary" type="button">
+          Carrinho <span id="cartCount">0</span>
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <section class="hero" id="inicio">
+  <main class="wrap" id="inicio">
+    <section class="hero">
       <div class="hero-content">
         <span class="hero-kicker">HARDWARE • ASSISTÊNCIA • MONTAGEM</span>
         <h1>KELVIN TECH STORE</h1>
@@ -38,14 +39,12 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-blue" href="#catalogo">Ver Catálogo</a>
-          <a class="btn btn-ghost" id="hero-whatsapp" href="https://wa.me/5593999999999" target="_blank" rel="noopener noreferrer">
-            Fale no WhatsApp
-          </a>
+          <a class="btn btn-ghost" href="#contato">Fale no WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="hero-stats" aria-label="Destaques da loja">
+    <section class="hero-stats" aria-label="Diferenciais da loja">
       <div class="stat">
         <strong>100%</strong>
         <span>Testado antes do envio</span>
@@ -64,61 +63,62 @@
       </div>
     </section>
 
-    <div class="controls" id="catalogo">
+    <section class="controls" id="catalogo" aria-label="Filtros e busca">
       <div class="filters" id="filters"></div>
-      <input class="search" id="search" type="search" placeholder="Buscar GPU, SSD, teclado, headset..." oninput="renderProducts()" />
-    </div>
+      <input
+        id="searchInput"
+        class="search"
+        type="search"
+        placeholder="Buscar GPU, SSD, teclado, headset..."
+        aria-label="Buscar produtos"
+      />
+    </section>
 
-    <section class="grid" id="products"></section>
+    <section class="grid" id="catalogGrid" aria-label="Catálogo de produtos"></section>
   </main>
 
-  <footer>
-    <span>© 2026 Kelvin Tech Store — Santarém, PA</span>
-    <button class="btn btn-ghost" onclick="copyPix()">Copiar chave Pix</button>
-  </footer>
-
-  <!-- Carrinho -->
-  <div class="backdrop" id="cart-backdrop" onclick="backdropClose(event, 'cart-backdrop')">
-    <aside class="drawer">
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="drawer" aria-label="Carrinho de compras">
       <div class="drawer-head">
-        <h2>Seu carrinho</h2>
-        <button class="btn btn-ghost" onclick="closeCart()">Fechar</button>
+        <h2>Seu Carrinho</h2>
+        <button id="closeCart" class="btn btn-ghost" type="button">Fechar</button>
       </div>
-      <div class="cart-list" id="cart-list"></div>
+
+      <div class="cart-list" id="cartList"></div>
 
       <div class="field">
-        <label for="buyer-name">Seu nome</label>
-        <input id="buyer-name" placeholder="Ex.: Lucas" />
+        <label for="customerName">Seu nome</label>
+        <input id="customerName" type="text" placeholder="Ex.: Kelvin Maycon" />
       </div>
+
       <div class="field">
-        <label for="delivery-mode">Entrega ou retirada</label>
-        <select id="delivery-mode" onchange="renderCart()">
-          <option value="pickup">Retirada combinada (R$ 0)</option>
-          <option value="delivery">Entrega em Santarém (R$ 15)</option>
+        <label for="deliveryType">Entrega ou retirada</label>
+        <select id="deliveryType">
+          <option value="local">Entrega local (R$ 15,00)</option>
+          <option value="retirada">Retirada no local (Grátis)</option>
         </select>
-      </div>
-      <div class="field">
-        <label for="buyer-neighborhood">Bairro / observação</label>
-        <input id="buyer-neighborhood" placeholder="Ex.: Aparecida, centro..." />
       </div>
 
       <div class="summary">
-        <div class="line"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
-        <div class="line"><span>Entrega</span><span id="shipping">R$ 0,00</span></div>
-        <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        <div class="line"><span>Subtotal</span><span id="subtotalText">R$ 0,00</span></div>
+        <div class="line"><span>Entrega</span><span id="shippingText">R$ 15,00</span></div>
+        <div class="total"><span>Total</span><span id="totalText">R$ 15,00</span></div>
       </div>
 
-      <button class="btn btn-primary" onclick="checkoutWhatsApp()">Enviar pedido no WhatsApp</button>
-      <button class="btn btn-blue" onclick="copyPix()">Copiar chave Pix</button>
+      <button id="checkoutBtn" class="btn btn-primary" type="button">Finalizar no WhatsApp</button>
     </aside>
   </div>
 
-  <!-- Modal Detalhes -->
-  <div class="modal-backdrop" id="modal-backdrop" onclick="backdropClose(event, 'modal-backdrop')">
-    <div class="modal" id="modal-content"></div>
+  <div class="modal-backdrop" id="productModalBackdrop" aria-hidden="true">
+    <div class="modal" id="productModal" role="dialog" aria-modal="true"></div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <footer id="contato">
+    <span>Kelvin Tech Store • Santarém - PA</span>
+    <span>Hardware, upgrades e suporte técnico</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
