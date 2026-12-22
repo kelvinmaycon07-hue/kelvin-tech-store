@@ -67,7 +67,7 @@ header {
   max-width: 1120px;
   margin: 0 auto;
   padding: 10px 20px;
-  min-height: 104px;
+  min-height: 140px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -78,19 +78,29 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.1rem;
+  gap: 14px;
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
   flex-shrink: 0;
 }
 
 .brand img {
-  height: 92px;
+  height: 130px;
   width: auto;
   max-width: none;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 12px;
   display: block;
+}
+
+.brand-name {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--accent-2);
 }
 
 .brand-badge {
@@ -521,10 +531,13 @@ footer {
 
 @media (max-width: 820px) {
   .nav {
-    min-height: 76px;
+    min-height: 96px;
+  }
+  .brand {
+    font-size: 1.05rem;
   }
   .brand img {
-    height: 60px;
+    height: 80px;
   }
   .hero {
     padding: 28px 22px;
