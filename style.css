@@ -70,8 +70,8 @@ body.light header {
 .nav {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 20px;
-  min-height: 140px;
+  padding: 8px 20px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,19 +82,19 @@ body.light header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-weight: 900;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   letter-spacing: 0.03em;
   flex-shrink: 0;
 }
 
 .brand img {
-  height: 130px;
+  height: 76px;
   width: auto;
   max-width: none;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 10px;
   display: block;
 }
 
@@ -205,19 +205,19 @@ body.light .theme-switch-thumb {
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 20px 60px;
+  padding: 16px 20px 60px;
 }
 
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 440px;
+  min-height: 300px;
   border-radius: 18px;
   border: 1px solid var(--border);
-  padding: 40px 44px;
+  padding: 28px 36px;
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   background-color: #000000;
   background-image:
     linear-gradient(
@@ -247,30 +247,31 @@ body.light .theme-switch-thumb {
   color: #93c5fd;
   background: rgba(0, 0, 0, 0.82);
   border: 1px solid rgba(148, 163, 184, 0.35);
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hero h1 {
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 900;
-  letter-spacing: 0.02em;
-  color: #60a5fa;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.1;
   margin-bottom: 10px;
 }
 
 .hero-subtitle {
   color: #f8fafc;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .hero-copy {
   color: #cbd5e1;
-  font-size: 0.92rem;
-  margin-bottom: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
 }
 
 .hero-actions {
@@ -290,19 +291,19 @@ body.light .theme-switch-thumb {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .stat {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px;
+  padding: 10px 14px;
 }
 
 .stat strong {
   display: block;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--accent);
 }
 
@@ -336,14 +337,15 @@ body.light .theme-switch-thumb {
 .chip.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
 
 .search {
-  flex: 1;
+  order: -1; /* mostra a busca acima das categorias */
+  flex: 1 1 100%;
   min-width: 240px;
-  max-width: 340px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
+  font-size: 1rem;
 }
 
 .grid {
@@ -551,17 +553,17 @@ footer {
 
 @media (max-width: 820px) {
   .nav {
-    min-height: 96px;
+    min-height: 64px;
   }
   .brand {
     font-size: 1.05rem;
   }
   .brand img {
-    height: 80px;
+    height: 48px;
   }
   .hero {
-    padding: 28px 22px;
-    min-height: 360px;
+    padding: 22px 18px;
+    min-height: 280px;
     background-image:
       linear-gradient(
         180deg,
@@ -574,8 +576,67 @@ footer {
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
   }
-  .search {
-    max-width: none;
-    width: 100%;
-  }
+}
+
+/* Redes sociais */
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.social a:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+/* necessário porque o seletor * troca a fonte dos ícones */
+.social .fa-brands::before {
+  font-family: "Font Awesome 6 Brands";
+}
+
+/* Cores de cada rede */
+.social a[aria-label] {
+  color: #fff;
+  border: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.social a[aria-label="WhatsApp"] { background: #25d366; }
+.social a[aria-label="Instagram"] {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+.social a[aria-label="YouTube"] { background: #ff0000; }
+
+.social a[aria-label]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Foto de fundo da página (coloque a imagem em img/fundo.jpg) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url("img/fundo.jpg") center / cover no-repeat;
+}
+
+body.light::before {
+  background:
+    linear-gradient(rgba(244, 246, 250, 0.85), rgba(244, 246, 250, 0.85)),
+    url("img/fundo.jpg") center / cover no-repeat;
 }

@@ -18,7 +18,7 @@ const ART = {
 };
 
 const products = [
-  { id: 1, cat: "GPU", condition: "Seminovo", art: "gpu", photo: "img/gpu.jpg", name: "RTX 5060Ti 8GB MSI Ventus x2", price: 3500, desc: "Placa testada em FurMark e jogos, temperaturas estáveis e caixa original.", specs: "Garantia de bancada • Teste de vídeo na entrega" },
+  { id: 1, cat: "Placas de vídeo", condition: "Seminovo", art: "gpu", photo: "img/gpu.jpg", name: "RTX 5060Ti 8GB MSI Ventus x2", price: 3500, desc: "Placa testada em FurMark e jogos, temperaturas estáveis e caixa original.", specs: "Garantia de bancada • Teste de vídeo na entrega" },
   { id: 2, cat: "Armazenamento", condition: "Novo", art: "ssd", photo: "img/ssd-adata-legend-710-512gb.webp", name: "NVMe M.2 512GB ADATA Legend 710", price: 400, desc: "Alta velocidade de leitura para sistema operacional e carregamento rápido.", specs: "PCIe Gen3 x4 NVMe • Ideal para upgrades" },
   { id: 3, cat: "Memória", condition: "Seminovo", art: "ram", photo: "img/ram-corsair-vengeance-ddr5-branca.webp", name: "Kit 32GB DDR5 Corsair Vengeance Branca", price: 3500, desc: "Validado em teste de estabilidade, dual-channel pronto para uso.", specs: "Compatibilidade conferida antes da venda" },
   { id: 4, cat: "Fontes", condition: "Novo", art: "psu", photo: "img/fonte-msi-mag.webp", name: "Fonte Full Modular 80 Plus Gold MSI MAG", price: 600, desc: "Cabeamento revisado, proteção contra surtos e teste de carga.", specs: "Consulte disponibilidade de potência" },
@@ -27,7 +27,7 @@ const products = [
   { id: 7, cat: "Periféricos", condition: "Novo", art: "headset", photo: "img/headset.jpg", name: "Headset Surround Sem Fio Tri Mod", price: 350, desc: "Conforto prolongado, áudio limpo e microfone nítido.", specs: "Compatível com PC e consoles" },
   { id: 8, cat: "Periféricos", condition: "Seminovo", art: "monitor", photo: "img/monitor.jpg", name: "Monitor Alta Taxa (260Hz)", price: 980, desc: "Sem dead pixels relevantes, testado em HDMI e DisplayPort.", specs: "Retirada ou entrega combinada em Santarém" },
   { id: 9, cat: "Serviços", condition: "Serviço", art: "service", photo: "img/manutencao.jpg", name: "Preventiva + Pasta Térmica", price: 120, desc: "Remoção de poeira, troca de pasta térmica e diagnóstico geral do PC.", specs: "Inclui relatório de temperaturas" },
-  { id: 10, cat: "CPU/PROCESSADOR", condition: "Testado", art: "cpu", photo: "img/cpu-ryzen-7-7800x3d.avif", name: "Ryzen 7 7800X3D", price: 1900, desc: "Processador testado na bancada, ideal para setups gamer de alta performance.", specs: "Consulte disponibilidade e condições" },
+  { id: 10, cat: "Processadores", condition: "Testado", art: "cpu", photo: "img/cpu-ryzen-7-7800x3d.avif", name: "Ryzen 7 7800X3D", price: 1900, desc: "Processador testado na bancada, ideal para setups gamer de alta performance.", specs: "Consulte disponibilidade e condições" },
   { id: 11, cat: "Armazenamento", condition: "Novo", art: "ssd", photo: "img/ssd-kingston-sata.avif", name: "SSD 480GB KINGSTON", price: 400, desc: "Alta velocidade de leitura para sistema operacional e armazenamento extra.", specs: "SATA III • Testado na bancada" },
   { id: 12, cat: "Placas-Mãe", condition: "Novo", art: "mobo", photo: "img/placa-mae-b850m-aorus-elite-wifi6e-ice.jpg", name: "Gigabyte B850M AORUS ELITE WIFI6E ICE", price: 1500, desc: "Placa-mãe AM5 branca para DDR5, Wi-Fi e construção limpa.", specs: "Consulte disponibilidade e valor" }
 ];
@@ -119,7 +119,7 @@ function renderProducts() {
   const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
   const list = products.filter(p => {
     const matchCat = activeCat === "Todos" || p.cat === activeCat;
-    const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    const matchQ = !q || [p.name, p.desc, p.cat, p.art].some(t => t.toLowerCase().includes(q));
     return matchCat && matchQ;
   });
 
@@ -269,7 +269,7 @@ function renderCart() {
 }
 
 function copyPix() {
-  if (!PIX_KEY || PIX_KEY === "03005627217") {
+  if (!PIX_KEY) {
     showToast("Configure sua chave Pix em PIX_KEY");
     return;
   }
@@ -315,13 +315,13 @@ function checkoutWhatsApp() {
     `Nome: ${name}`
   ].filter(Boolean).join("\n");
 
-  const url = `https://wa.me/${5593984057107}?text=${encodeURIComponent(msg)}`;
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function syncHeroWhatsApp() {
   const link = document.getElementById("hero-whatsapp");
-  if (link) link.href = `https://wa.me/${5593984057107}`;
+  if (link) link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
 }
 
 function bindEvents() {
