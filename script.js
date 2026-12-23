@@ -1,7 +1,7 @@
-const WHATSAPP_NUMBER = "5593999999999"; // Troque pelo seu DDI+DDD+Número
-const PIX_KEY = "sua-chave-pix-aqui";
+const WHATSAPP_NUMBER = "5593984057107"; // Troque pelo seu DDI+DDD+Número
+const PIX_KEY = "03005627217";
 const DELIVERY_FEE = 15;
-const THEME_KEY = "kelvin_tech_theme";
+const THEME_KEY = "VIP_INFO_theme";
 
 const ART = {
   gpu: `<svg viewBox="0 0 240 120" fill="none"><rect x="18" y="28" width="204" height="68" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/><circle cx="72" cy="62" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><circle cx="72" cy="62" r="7" fill="#38bdf8"/><circle cx="132" cy="62" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><circle cx="132" cy="62" r="7" fill="#38bdf8"/><rect x="168" y="42" width="38" height="12" rx="3" fill="#22c55e" opacity="0.8"/><rect x="168" y="64" width="38" height="10" rx="3" fill="#475569"/></svg>`,
