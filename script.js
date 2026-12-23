@@ -269,7 +269,7 @@ function renderCart() {
 }
 
 function copyPix() {
-  if (!PIX_KEY || PIX_KEY === "sua-chave-pix-aqui") {
+  if (!PIX_KEY || PIX_KEY === "03005627217") {
     showToast("Configure sua chave Pix em PIX_KEY");
     return;
   }
@@ -307,7 +307,7 @@ function checkoutWhatsApp() {
   const total = subtotal + shipping;
 
   const msg = [
-    "Olá Kelvin Tech Store! Gostaria de finalizar este pedido:",
+    "Olá VIP INFO STORE! Gostaria de finalizar este pedido:",
     ...lines,
     `Entrega: ${mode === "local" ? `Moto-entrega Santarém (${fmt(shipping)})` : "Retirada combinada (R$ 0,00)"}`,
     neighborhood ? `Bairro/Obs: ${neighborhood}` : null,
@@ -315,13 +315,13 @@ function checkoutWhatsApp() {
     `Nome: ${name}`
   ].filter(Boolean).join("\n");
 
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  const url = `https://wa.me/${5593984057107}?text=${encodeURIComponent(msg)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function syncHeroWhatsApp() {
   const link = document.getElementById("hero-whatsapp");
-  if (link) link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  if (link) link.href = `https://wa.me/${5593984057107}`;
 }
 
 function bindEvents() {
